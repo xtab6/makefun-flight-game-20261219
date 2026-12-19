@@ -1,0 +1,29 @@
+/* Saffron Slipstream page shell: the game itself is drawn on the canvas; this only frames it. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: #17102b radial-gradient(1200px 700px at 50% 18%, #3a2358 0%, #17102b 62%);
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  color: #fff7e8;
+}
+#stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+#sky {
+  width: min(1280px, 100%);
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border-radius: 18px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(255, 190, 92, 0.35);
+  background: #2b1b4d;
+  touch-action: none;
+  cursor: crosshair;
+}
+#fallback { max-width: 560px; text-align: center; }
+/* Screenshot mode (?shot=...): the canvas fills the window edge to edge for clean renders. */
+body.shot #stage { padding: 0; min-height: auto; }
+body.shot #sky { width: 100vw; border-radius: 0; box-shadow: none; }
